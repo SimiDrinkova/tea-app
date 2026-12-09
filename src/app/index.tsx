@@ -43,9 +43,17 @@ export default function TeaList() {
               .toLowerCase()
               .includes(q)),
       )
-      .sort(SORTS[sort].cmp);
+      // čaje, ktoré mi došli, idú na koniec zoznamu
+      .sort((a, b) => Number(isOut(a)) - Number(isOut(b)) || SORTS[sort].cmp(a, b));
   }, [teas, query, type, sort]);
-  const lowCount = teas.filter(isLowStock).length;
+  const outCount = teas.filter(isOut).length;
+  const lowCount = teas.filter((t) => isLowStock(t) && !isOut(t)).length;
+  const stockNote = [
+    lowCount > 0 && plural(lowCount, '1 čaj ti dochádza', `${lowCount} čaje ti dochádzajú`, `${lowCount} čajov ti dochádza`),
+    outCount > 0 && plural(outCount, '1 čaj došiel', `${outCount} čaje došli`, `${outCount} čajov došlo`),
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   const usedTypes = TEA_TYPES.filter((ty) => teas.some((t) => t.type === ty));
 
@@ -124,11 +132,7 @@ export default function TeaList() {
           </View>
         )}
 
-        {lowCount > 0 && (
-          <Text style={s.lowBanner}>
-            ⚠︎ {lowCount === 1 ? '1 čaj ti dochádza' : `${lowCount} čaje ti dochádzajú`}
-          </Text>
-        )}
+        {!!stockNote && <Text style={s.lowBanner}>⚠︎ {stockNote}</Text>}
 
         {loaded && teas.length === 0 && (
           <Card style={{ alignItems: 'center', paddingVertical: 36 }}>
@@ -141,8 +145,8 @@ export default function TeaList() {
         {shown.map((t) => (
           <Link key={t.id} href={{ pathname: '/caj/[id]', params: { id: t.id } }} asChild>
             <Pressable style={({ pressed }) => pressed && { opacity: 0.85, transform: [{ scale: 0.99 }] }}>
-              <Card style={s.teaCard}>
-                <View style={[s.swatch, { backgroundColor: TYPE_COLORS[t.type] }]}>
+              <Card style={[s.teaCard, isOut(t) && s.outCard]}>
+                <View style={[s.swatch, { backgroundColor: isOut(t) ? OUT_GREY : TYPE_COLORS[t.type] }]}>
                   <Text style={s.swatchText}>{t.name.charAt(0).toUpperCase()}</Text>
                 </View>
                 <View style={{ flex: 1, gap: 3 }}>
@@ -162,8 +166,10 @@ export default function TeaList() {
                 <View style={{ alignItems: 'flex-end', gap: 2 }}>
                   <Text style={s.meta}>{t.tempC} °C</Text>
                   {t.rating ? <Text style={s.rating}>{'★'.repeat(t.rating)}</Text> : null}
-                  {isLowStock(t) ? (
-                    <Text style={s.lowBadge}>{t.stockGrams === 0 ? 'Došiel' : `Zostáva ${formatGrams(t.stockGrams!)}`}</Text>
+                  {isOut(t) ? (
+                    <Text style={s.outBadge}>Došiel</Text>
+                  ) : isLowStock(t) ? (
+                    <Text style={s.lowBadge}>Zostáva {formatGrams(t.stockGrams!)}</Text>
                   ) : (
                     <Text style={s.metaSoft}>
                       {formatGrams(t.baseGrams)} / {t.baseMl} ml
@@ -188,6 +194,13 @@ export default function TeaList() {
     </View>
   );
 }
+
+// došlý čaj: zásobu sledujem a je na nule
+const isOut = (t: Tea) => t.stockGrams === 0;
+const OUT_GREY = '#B3A89D';
+
+// 1 čaj / 2 – 4 čaje / 5 a viac čajov
+const plural = (n: number, one: string, few: string, many: string) => (n === 1 ? one : n <= 4 ? few : many);
 
 const s = StyleSheet.create({
   page: { paddingHorizontal: 18, gap: 14, maxWidth: 640, width: '100%', alignSelf: 'center' },
@@ -256,6 +269,8 @@ const s = StyleSheet.create({
   backupAction: { color: C.accent, fontWeight: '700', fontSize: 15 },
   backupLater: { color: C.textSoft, fontSize: 15 },
   lowBadge: { color: C.danger, fontSize: 12, fontWeight: '700' },
+  outCard: { opacity: 0.5 },
+  outBadge: { color: C.textSoft, fontSize: 12, fontWeight: '700' },
   emptyTitle: { fontFamily: serif, fontSize: 20, color: C.text, marginTop: 10, marginBottom: 4 },
   fab: {
     position: 'absolute',
