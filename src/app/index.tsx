@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Link, router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -22,6 +23,19 @@ export default function TeaList() {
   const [type, setType] = useState<TeaType | null>(null);
   const [sort, setSort] = useState<SortKey>('favorite');
   const [backupDue, setBackupDue] = useState<number | null>(null);
+  const [onlyHome, setOnlyHome] = useState(false);
+
+  // „Len čo mám doma“ si appka pamätá aj po zatvorení
+  useEffect(() => {
+    AsyncStorage.getItem(ONLY_HOME_KEY)
+      .then((v) => setOnlyHome(v === '1'))
+      .catch(() => {});
+  }, []);
+  const toggleOnlyHome = () => {
+    const next = !onlyHome;
+    setOnlyHome(next);
+    AsyncStorage.setItem(ONLY_HOME_KEY, next ? '1' : '0').catch(() => {});
+  };
 
   useEffect(() => {
     backupDueDays().then(setBackupDue).catch(() => {});
@@ -37,6 +51,7 @@ export default function TeaList() {
       .filter(
         (t) =>
           (!type || t.type === type) &&
+          (!onlyHome || !isOut(t)) &&
           (!q ||
             [t.name, t.origin, t.tasting, t.description, t.harvest, t.leaf, t.character]
               .join(' ')
@@ -45,7 +60,7 @@ export default function TeaList() {
       )
       // čaje, ktoré mi došli, idú na koniec zoznamu
       .sort((a, b) => Number(isOut(a)) - Number(isOut(b)) || SORTS[sort].cmp(a, b));
-  }, [teas, query, type, sort]);
+  }, [teas, query, type, sort, onlyHome]);
   const outCount = teas.filter(isOut).length;
   const lowCount = teas.filter((t) => isLowStock(t) && !isOut(t)).length;
   const stockNote = [
@@ -109,6 +124,20 @@ export default function TeaList() {
               </Pressable>
             ))}
           </View>
+        )}
+
+        {outCount > 0 && (
+          <Pressable
+            onPress={toggleOnlyHome}
+            hitSlop={6}
+            accessibilityRole="switch"
+            accessibilityState={{ checked: onlyHome }}
+            style={s.homeToggle}>
+            <View style={[s.check, onlyHome && s.checkOn]}>{onlyHome && <Text style={s.checkMark}>✓</Text>}</View>
+            <Text style={[s.sortOption, onlyHome && { color: C.accent, fontWeight: '700' }]}>
+              Len čo mám doma{onlyHome ? ` · skrytých ${outCount}` : ''}
+            </Text>
+          </Pressable>
         )}
 
         {backupDue !== null && teas.length > 0 && (
@@ -182,7 +211,9 @@ export default function TeaList() {
         ))}
 
         {loaded && teas.length > 0 && shown.length === 0 && (
-          <Text style={[s.soft, { textAlign: 'center', marginTop: 20 }]}>Nič sa nenašlo.</Text>
+          <Text style={[s.soft, { textAlign: 'center', marginTop: 20 }]}>
+            {onlyHome && !query && !type ? 'Doma ti došli všetky čaje. Čas na nákup 🛒' : 'Nič sa nenašlo.'}
+          </Text>
         )}
       </ScrollView>
 
@@ -197,6 +228,7 @@ export default function TeaList() {
 
 // došlý čaj: zásobu sledujem a je na nule
 const isOut = (t: Tea) => t.stockGrams === 0;
+const ONLY_HOME_KEY = 'caj-app/onlyHome';
 const OUT_GREY = '#B3A89D';
 
 // 1 čaj / 2 – 4 čaje / 5 a viac čajov
@@ -246,6 +278,10 @@ const s = StyleSheet.create({
   sortLabel: { color: C.textSoft, fontSize: 14 },
   sortOption: { color: C.textSoft, fontSize: 14, paddingVertical: 2 },
   sortActive: { color: C.accent, fontWeight: '700', textDecorationLine: 'underline' },
+  homeToggle: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start' },
+  check: { width: 20, height: 20, borderRadius: 6, borderWidth: 1.5, borderColor: C.textSoft, alignItems: 'center', justifyContent: 'center' },
+  checkOn: { backgroundColor: C.accent, borderColor: C.accent },
+  checkMark: { color: '#FFF', fontSize: 13, fontWeight: '700', lineHeight: 15 },
   rating: { color: '#D49A2A', fontSize: 12, letterSpacing: 1 },
   lowBanner: {
     backgroundColor: '#FBF0EC',

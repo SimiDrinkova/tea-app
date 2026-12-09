@@ -2,6 +2,7 @@ import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router'
 import { useEffect, useState } from 'react';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { GuideLink } from '@/components/guide-link';
 import { Button, Card, Chip, SectionTitle } from '@/components/ui';
 import {
   formatDate,
@@ -236,7 +237,10 @@ export default function TeaDetail() {
           {facts.map(([label, value], i) => (
             <View key={label} style={[s.factRow, i > 0 && s.factBorder]}>
               <Text style={s.factLabel}>{label}</Text>
-              <Text style={s.factValue}>{value}</Text>
+              <View style={{ flex: 1, gap: 4 }}>
+                <Text style={s.factValue}>{value}</Text>
+                {FACT_GUIDE[label] && <GuideLink chapter={FACT_GUIDE[label].id} label={`📖 ${FACT_GUIDE[label].title}`} />}
+              </View>
             </View>
           ))}
         </Card>
@@ -249,6 +253,9 @@ export default function TeaDetail() {
             {notes.map((n) => (
               <Chip key={n} label={n} />
             ))}
+          </View>
+          <View style={{ marginTop: 10 }}>
+            <GuideLink chapter="ochutnavanie" label="📖 Ako ochutnávať" />
           </View>
         </View>
       )}
@@ -350,6 +357,7 @@ export default function TeaDetail() {
             </Pressable>
           )}
           <Text style={s.hint}>Časovač beží v iPhone cez Skratku a zazvoní aj pri zamknutom telefóne.</Text>
+          <GuideLink chapter="doladenie" label="📖 Čaj je horký alebo slabý? Keď ti čaj nesedí" />
         </Card>
       )}
 
@@ -384,6 +392,13 @@ export default function TeaDetail() {
                 <Text style={[s.body, { flex: 1 }]}>{step}</Text>
               </View>
             ))}
+          </View>
+          <View style={{ marginTop: 12 }}>
+            {isCold ? (
+              <GuideLink chapter="studeny" label="📖 Cold brew a ľadový čaj" />
+            ) : (
+              <GuideLink chapter="priprava" label="📖 Ako pripraviť čierny čaj" />
+            )}
           </View>
         </View>
       )}
@@ -422,6 +437,7 @@ export default function TeaDetail() {
               </Text>
             </Pressable>
           )}
+          <GuideLink chapter="skladovanie" label="📖 Ako čaj skladovať" />
         </Card>
       ) : (
         <Pressable onPress={() => router.push({ pathname: '/upravit', params: { id: tea.id } })}>
@@ -522,6 +538,14 @@ function parseMilk(text: string) {
 }
 
 // Prvý čas v krokoch receptu, napr. „lúhuj 5 minút“ alebo „var 3 – 4 minúty“ (berie sa kratší).
+// Ktoré kapitoly sprievodcu vysvetľujú údaje na karte čaju
+const FACT_GUIDE: Record<string, { id: string; title: string }> = {
+  Región: { id: 'oblasti', title: 'Odkiaľ čaj pochádza' },
+  Zber: { id: 'zbery', title: 'Čo znamenajú zbery' },
+  List: { id: 'skratky', title: 'Čo znamenajú skratky' },
+  Charakter: { id: 'slovnik', title: 'Chuťový slovník' },
+};
+
 function findMilkTimer(lines: string[]) {
   for (const line of lines) {
     const m = line.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*min/);
@@ -534,6 +558,7 @@ function MilkSteps({ sections, color, volume }: { sections: MilkSection[]; color
   return (
     <Card style={{ gap: 12 }}>
       <SectionTitle>🥛 S mliekom</SectionTitle>
+      <GuideLink chapter="mlieko" label="📖 Mlieko, citrón, cukor" />
       {sections.map((sec, si) => {
         const factor = sec.ml ? volume / sec.ml : 1;
         return (
