@@ -250,17 +250,30 @@
       "id": "mxg33ju3u5mi",
       "name": "Darjeeling Second Flush Giddapahar Muscatel 2026",
       "type": "Čierny",
-      "origin": "",
-      "description": "",
-      "tasting": "",
+      "origin": "India, Darjeeling, záhrada Giddapahar pri Kurseongu (1 300 – 1 600 m n. m.)",
+      "description": "Darjeeling z rodinnej záhrady Giddapahar, v preklade „Orlí útes“, ležiacej asi 4 km od Kurseongu. Od roku 1881 ju vedie rodina Shaw, dnes už štvrtá generácia. Patrí medzi málo záhrad, ktoré nevlastní korporácia. Druhý zber z mája 2026 má výraznú muškátovú vôňu s tónmi černíc a hrozna, k tomu ovocnosť, medovosť a ruže. Dlhá dochuť pripomína agátový med s jemným korením. Pri dlhom lúhovaní zhorkne, preto radšej kratšie. Najlepšie vynikne bez mlieka a cukru.",
+      "tasting": "muškát, černice, hrozno, ruža, agátový med, jemné korenie",
       "baseMl": 300,
       "baseGrams": 3,
       "tempC": 95,
       "steeps": [
-        180
+        180,
+        240,
+        300
       ],
-      "steps": "",
-      "shopUrl": "https://www.literarnacajovna.sk/darjeeling-second-flush-giddapahar-muscatel-2030"
+      "steps": "Nahrej konvičku horúcou vodou.\nZalej čaj vodou s teplotou 95 °C (chvíľu po prevarení).\nLúhuj prikryté 3 minúty a sceď. Pri 3 minútach je aromatickejší, pri 4 má jemnú ostrosť, dlhšie už horkne.\nĎalšie nálevy lúhuj vždy o minútu dlhšie (4 a 5 minút).\nViac nálevov podľa čajovne: 4 g na 100 ml vriacej vody, prvý nálev 20 sekúnd, druhý 10 sekúnd, každý ďalší o 10 sekúnd dlhšie. Vydrží 4 – 5 nálevov.",
+      "shopUrl": "https://www.literarnacajovna.sk/darjeeling-second-flush-giddapahar-muscatel-2030",
+      "country": "India",
+      "region": "Darjeeling, záhrada Giddapahar pri Kurseongu (1 300 – 1 600 m n. m.)",
+      "harvest": "Second Flush (druhý, letný zber, máj 2026)",
+      "leaf": "kultivar China (pôvodný čínsky čajovník)",
+      "character": "ovocný, medový, elegantný, s jemnou korenistosťou",
+      "coldBrew": {
+        "baseMl": 500,
+        "baseGrams": 8,
+        "hours": 6,
+        "steps": "Nasyp čaj do fľaše.\nZalej studenou filtrovanou vodou.\nDaj do chladničky na 6 hodín (ochutnaj, najviac 8 h – aby nezanikla muškátová chuť).\nLístky sceď, aby sa ďalej nelúhovali.\nVypi do 2 – 3 dní."
+      }
     }
   ]
 }
