@@ -274,6 +274,33 @@
         "hours": 6,
         "steps": "Nasyp čaj do fľaše.\nZalej studenou filtrovanou vodou.\nDaj do chladničky na 6 hodín (ochutnaj, najviac 8 h – aby nezanikla muškátová chuť).\nLístky sceď, aby sa ďalej nelúhovali.\nVypi do 2 – 3 dní."
       }
+    },
+    {
+      "id": "caykur-rize-turist",
+      "name": "Çaykur Rize Turist",
+      "type": "Čierny",
+      "origin": "Turecko, Rize (pobrežie Čierneho mora)",
+      "country": "Turecko",
+      "region": "Rize (pobrežie Čierneho mora)",
+      "leaf": "jemne lámané drobné lístky (typický turecký rez)",
+      "character": "silný, plný, tmavý mahagónový nálev, nie horký",
+      "description": "Klasický turecký čierny čaj od štátneho výrobcu Çaykur z oblasti Rize na pobreží Čierneho mora, kde sa v Turecku pestuje takmer všetok čaj. Rize Turist je najbežnejší čaj, aký v Turecku dostaneš v pohári tulipánového tvaru. Má tmavý mahagónový nálev, plné telo a jemnú trpkosť bez horkosti. Doma sa pripravuje v dvojkanvici (çaydanlık) ako silný koncentrát, ktorý sa v pohári riedi horúcou vodou. Pije sa bez mlieka, najčastejšie s kockou cukru.",
+      "tasting": "mahagónová farba, plné telo, jemná trpkosť, hladká dochuť",
+      "baseMl": 300,
+      "baseGrams": 4,
+      "tempC": 100,
+      "steeps": [
+        240,
+        300
+      ],
+      "steps": "Nahrej konvičku horúcou vodou.\nNasyp čaj a zalej vriacou vodou (100 °C).\nLúhuj prikryté 4 minúty a sceď. List je drobný, rýchlo zosilnie a pri dlhšom lúhovaní býva trpký.\nDruhý nálev lúhuj 5 minút.\nPo turecky v dvojkanvici (çaydanlık), na 4 poháriky:\nV spodnej kanvici priveď vodu do varu.\nDo hornej kanvice nasyp asi 2 polievkové lyžice čaju (8 – 10 g) a zalej trochou vriacej vody.\nHornú kanvicu polož na spodnú a nechaj čaj lúhovať na mierne vriacej vode 10 – 15 minút. Lístky sa nesmú variť.\nDo pohára nalej koncentrát a dolej horúcou vodou zo spodnej kanvice. Na slabší čaj (açık) zrieď asi 1:1, na silný (koyu) daj viac koncentrátu.\nPije sa bez mlieka, s kockou cukru.",
+      "shopUrl": "https://www.orientdelikates.sk/eshop/caykur-rize-cierny-turecky-caj-500g-sypany/p-3550250.xhtml",
+      "coldBrew": {
+        "baseMl": 500,
+        "baseGrams": 10,
+        "hours": 8,
+        "steps": "Nasyp čaj do fľaše.\nZalej studenou filtrovanou vodou.\nDaj do chladničky na 8 hodín (ak ho chceš silnejší, nechaj až 10 h).\nLístky sceď, aby sa ďalej nelúhovali.\nVypi do 2 – 3 dní."
+      }
     }
   ]
 }
