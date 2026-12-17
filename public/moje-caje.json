@@ -301,6 +301,98 @@
         "hours": 8,
         "steps": "Nasyp čaj do fľaše.\nZalej studenou filtrovanou vodou.\nDaj do chladničky na 8 hodín (ak ho chceš silnejší, nechaj až 10 h).\nLístky sceď, aby sa ďalej nelúhovali.\nVypi do 2 – 3 dní."
       }
+    },
+    {
+      "id": "china-keemun-congu",
+      "name": "China Keemun Congu",
+      "type": "Čierny",
+      "origin": "Čína, Anhui, okres Qimen (1 500 – 1 800 m n. m.)",
+      "country": "Čína",
+      "region": "Anhui, okres Qimen (1 500 – 1 800 m n. m.)",
+      "harvest": "jarný zber (koniec apríla – máj), púčik a dva lístky",
+      "leaf": "Congu (Gongfu): tenké, ručne zvinuté, neporušené tmavé lístky",
+      "character": "plný, sladký, jemne dymový, výrazne trpký",
+      "description": "Klasický čínsky čierny čaj z okresu Qimen (Keemun) v provincii Anhui, kde sa čierny čaj vyrába od roku 1875. „Congu“ (Gongfu) znamená čaj, ktorý vyžaduje veľkú zručnosť: lístky sa zvinujú ručne. Nálev je veľmi tmavý, hnedočervený a vonia sladko a pikantne. Chuť je plná a sladká s ovocným záverom, niekto v nej cíti marhuľu alebo čiernu ríbezľu, iný karamel, kakao či čokoládu. Lístky sa pri sušení pražia, preto má jemnú stopu dymu. Keemun je tradičnou súčasťou anglických raňajkových zmesí.",
+      "tasting": "ovocný záver (marhuľa, čierna ríbezľa), kakao, karamel, jemný dym",
+      "baseMl": 300,
+      "baseGrams": 4,
+      "tempC": 95,
+      "steeps": [
+        180,
+        240,
+        300
+      ],
+      "steps": "Nahrej konvičku horúcou vodou.\nZalej čaj vodou s teplotou 95 °C (tesne pod varom, aby ostala kvetinová vôňa).\nLúhuj prikryté 3 – 4 minúty a sceď. Pri 3 minútach je jemnejší a kvetinový, pri 4 plnší. Viac ako 5 minút nie, inak zhorkne a prekryje vôňu.\nDruhý nálev lúhuj 4 minúty, tretí 5 minút.",
+      "milkSteps": "S mliekom · 300 ml:\nNajprv ho ochutnaj bez mlieka, najviac vynikne čistý.\nPriprav silnejší čaj: {4 g} na {300 ml} vriacej vody a lúhuj 4 – 5 minút.\nSceď a dolej len {30 – 50 ml} teplého mlieka, viac by prekrylo vôňu.\nPodľa chuti oslaď lyžičkou cukru.",
+      "shopUrl": "https://www.manutea.sk/china-keemun-congu-cierny-caj-x199",
+      "coldBrew": {
+        "baseMl": 500,
+        "baseGrams": 9,
+        "hours": 8,
+        "steps": "Nasyp čaj do fľaše.\nZalej studenou filtrovanou vodou.\nDaj do chladničky na 8 hodín (8 – 12 h podľa chuti).\nLístky sceď, aby sa ďalej nelúhovali.\nVypi do 2 – 3 dní."
+      }
+    },
+    {
+      "id": "assam-corramore-bop",
+      "name": "Assam Second Flush BOP Corramore",
+      "type": "Čierny",
+      "origin": "India, Assam, okres Darrang pri hraniciach s Bhutánom",
+      "country": "India",
+      "region": "Assam, okres Darrang pri hraniciach s Bhutánom",
+      "harvest": "Second Flush (druhý zber, máj – jún)",
+      "leaf": "BOP (Broken Orange Pekoe): lámané lístky, dávajú rýchlo silný nálev",
+      "character": "silný, plný, zaoblený a hladký, so sladovou sladkosťou",
+      "description": "Assam z druhého zberu z plantáže Corramore (asi 450 ha) v okrese Darrang neďaleko Bhutánu. Čaje z druhého zberu majú plné telo a zaoblenú, jemne sladovú chuť. BOP znamená lámaný list, ktorý sa lúhuje rýchlejšie ako celé lístky tvojho Monipuru a dá silný, tmavý nálev so sladkastou vôňou. Chuť je výrazná, a predsa hladká. Hodí sa na anglické raňajky, s kvapkou mlieka a trochou hnedého cukru.",
+      "tasting": "slad, sladkastá vôňa, plné telo, hladký záver",
+      "baseMl": 300,
+      "baseGrams": 4,
+      "tempC": 100,
+      "steeps": [
+        240,
+        300
+      ],
+      "steepAlts": [
+        180,
+        null
+      ],
+      "steps": "Nahrej konvičku horúcou vodou.\nNasyp čaj a zalej čerstvo prevarenou vodou (100 °C).\nLúhuj prikryté 4 minúty a sceď cez jemné sitko. Ak chceš jemnejší, stačia 3 minúty (druhý časovač pri 1. náleve). Viac ako 5 minút nie, lámaný list potom zhorkne.\nDruhý nálev (5 minút) je už len slabší, ľahký čaj – lámaný list odovzdá skoro všetko pri prvom.",
+      "milkSteps": "V šálke (anglický spôsob) · 300 ml:\nPriprav silnejší čaj: {5 g} na {300 ml} vriacej vody a lúhuj 5 minút.\nSceď a dolej {30 – 50 ml} teplého mlieka.\nOslaď trochou hnedého cukru, ako odporúča Manutea.",
+      "shopUrl": "https://www.manutea.sk/assam-second-flush-bop-corramore-cierny-caj-x1963",
+      "coldBrew": {
+        "baseMl": 500,
+        "baseGrams": 10,
+        "hours": 8,
+        "steps": "Nasyp čaj do fľaše.\nZalej studenou filtrovanou vodou.\nDaj do chladničky na 8 hodín (lámaný list je vylúhovaný asi po 8 h, dlhšie už nepridá).\nLístky sceď cez jemné sitko, aby sa ďalej nelúhovali.\nVypi do 2 – 3 dní."
+      }
+    },
+    {
+      "id": "golden-monkey",
+      "name": "Golden Monkey",
+      "type": "Čierny",
+      "origin": "Čína, Fujian (1 200 m n. m.)",
+      "country": "Čína",
+      "region": "Fujian (1 200 m n. m.)",
+      "harvest": "jarný zber, ručne, len púčik a prvý lístok",
+      "leaf": "rovnomerne zvinuté lístky s množstvom zlatých ochlpených tipsov (pripomínajú opičie labky)",
+      "character": "sladký, medový, jemný, vôbec nie trpký",
+      "description": "Golden Monkey, po čínsky Jin Hou, je čierny čaj z hôr provincie Fujian. Zbiera sa na jar ručne, len púčik a prvý lístok, a má veľa mladých zlatých tipsov. Zvinuté lístky vraj pripomínajú opičie labky, odtiaľ názov. Nálev je tmavo jantárový so sladkou vôňou. Chuť je bohatá a medovo sladká, v závere s tónmi horkej čokolády a korenia, a nie je vôbec trpká. V roku 2009 získal druhé miesto na World Tea Championship. Je prirodzene sladký, preto sa pije bez mlieka a cukru.",
+      "tasting": "med, horká čokoláda, jemné korenie, sladká vôňa",
+      "baseMl": 300,
+      "baseGrams": 4,
+      "tempC": 95,
+      "steeps": [
+        180,
+        240,
+        300
+      ],
+      "steps": "Nahrej konvičku horúcou vodou.\nZalej čaj vodou s teplotou 95 °C (tesne pod varom).\nLúhuj prikryté 3 minúty a sceď. Dlhšie lúhovanie ho nezosilní, len zotrie medové a kakaové tóny.\nDruhý nálev lúhuj 4 minúty, tretí 5 minút. Druhý býva najsladší.\nPi bez mlieka a cukru, je prirodzene sladký.",
+      "shopUrl": "https://www.manutea.sk/golden-monkey-cierny-caj-x1397",
+      "coldBrew": {
+        "baseMl": 500,
+        "baseGrams": 8,
+        "hours": 8,
+        "steps": "Nasyp čaj do fľaše.\nZalej studenou filtrovanou vodou.\nDaj do chladničky na 8 hodín (8 – 12 h podľa chuti).\nLístky sceď, aby sa ďalej nelúhovali.\nVypi do 2 – 3 dní."
+      }
     }
   ]
 }

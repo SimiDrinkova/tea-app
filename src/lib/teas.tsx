@@ -20,6 +20,7 @@ export type Tea = {
   baseGrams: number;
   tempC: number;
   steeps: number[]; // časy lúhovania v sekundách
+  steepAlts?: (number | null)[]; // druhá možnosť času pre nálev s rovnakým poradím (napr. 3 min namiesto 4), null = žiadna
   steps: string; // postup prípravy, jeden krok na riadok
   milkSteps?: string; // príprava s mliekom; riadok končiaci „:“ je nadpis spôsobu
   coldBrew?: ColdBrew;

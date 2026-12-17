@@ -121,12 +121,12 @@ export default function TeaDetail() {
   };
 
   // Do histórie sa zapisuje nová konvička: 1. nálev, alebo prvý časovač po dlhšej pauze.
-  const runSteep = (i: number) => {
+  const runSteep = (i: number, sec = tea.steeps[i]) => {
     const next = i + 1;
     setNextSteep(next);
     saveNextSteep(tea.id, next);
     if (isNewBrew(tea, i)) recordDrink(false);
-    startSteepTimer(tea.steeps[i]);
+    startSteepTimer(sec);
   };
 
   const runColdTimer = (hours: number) => {
@@ -345,7 +345,14 @@ export default function TeaDetail() {
                   {i + 1}. nálev · <Text style={{ fontWeight: '700' }}>{formatTime(sec)}</Text>
                 </Text>
               </View>
-              <TimerButton color={color} onPress={() => runSteep(i)} />
+              {tea.steepAlts?.[i] ? (
+                <View style={s.timerPair}>
+                  <TimerButton color={color} soft label={`⏱ ${formatTime(tea.steepAlts[i]!)}`} onPress={() => runSteep(i, tea.steepAlts![i]!)} />
+                  <TimerButton color={color} label={`⏱ ${formatTime(sec)}`} onPress={() => runSteep(i)} />
+                </View>
+              ) : (
+                <TimerButton color={color} onPress={() => runSteep(i)} />
+              )}
             </View>
           ))}
           {nextSteep >= tea.steeps.length && (
@@ -599,12 +606,16 @@ function MilkSteps({ sections, color, volume }: { sections: MilkSection[]; color
   );
 }
 
-function TimerButton({ color, onPress }: { color: string; onPress: () => void }) {
+function TimerButton({ color, onPress, label = '⏱ Spustiť', soft }: { color: string; onPress: () => void; label?: string; soft?: boolean }) {
   return (
     <Pressable
       onPress={onPress}
-      style={({ pressed }) => [s.timerBtn, { backgroundColor: color }, pressed && { opacity: 0.8 }]}>
-      <Text style={s.timerBtnText}>⏱ Spustiť</Text>
+      style={({ pressed }) => [
+        s.timerBtn,
+        soft ? { borderWidth: 1.5, borderColor: color } : { backgroundColor: color },
+        pressed && { opacity: 0.8 },
+      ]}>
+      <Text style={[s.timerBtnText, soft && { color }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -653,6 +664,7 @@ const s = StyleSheet.create({
   segmentText: { fontSize: 15, fontWeight: '600', color: C.accent },
   steepRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   timerBtn: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999 },
+  timerPair: { flexDirection: 'row', gap: 8 },
   timerBtnText: { color: '#FFF', fontWeight: '700', fontSize: 14 },
   hint: { color: C.textSoft, fontSize: 13, lineHeight: 19 },
   stock: { fontFamily: serif, fontSize: 24, color: C.text, marginBottom: 10 },
