@@ -92,6 +92,7 @@ function EditTea() {
         .map((s) => (toNum(s.min) || 0) * 60 + (toNum(s.sec) || 0))
         .filter((sec) => sec > 0)
         .map(Math.round),
+      steepAlts: existing?.steepAlts,
       steps: steps.trim(),
       milkSteps: milkSteps.trim() || undefined,
       favorite: existing?.favorite,

@@ -351,7 +351,11 @@
         240,
         300
       ],
-      "steps": "Nahrej konvičku horúcou vodou.\nNasyp čaj a zalej čerstvo prevarenou vodou (100 °C).\nLúhuj prikryté 4 minúty a sceď cez jemné sitko. Ak chceš jemnejší, stačia 3 minúty. Viac ako 5 minút nie, lámaný list potom zhorkne.\nDruhý nálev (5 minút) je už len slabší, ľahký čaj – lámaný list odovzdá skoro všetko pri prvom.",
+      "steepAlts": [
+        180,
+        null
+      ],
+      "steps": "Nahrej konvičku horúcou vodou.\nNasyp čaj a zalej čerstvo prevarenou vodou (100 °C).\nLúhuj prikryté 4 minúty a sceď cez jemné sitko. Ak chceš jemnejší, stačia 3 minúty (druhý časovač pri 1. náleve). Viac ako 5 minút nie, lámaný list potom zhorkne.\nDruhý nálev (5 minút) je už len slabší, ľahký čaj – lámaný list odovzdá skoro všetko pri prvom.",
       "milkSteps": "V šálke (anglický spôsob) · 300 ml:\nPriprav silnejší čaj: {5 g} na {300 ml} vriacej vody a lúhuj 5 minút.\nSceď a dolej {30 – 50 ml} teplého mlieka.\nOslaď trochou hnedého cukru, ako odporúča Manutea.",
       "shopUrl": "https://www.manutea.sk/assam-second-flush-bop-corramore-cierny-caj-x1963",
       "coldBrew": {
