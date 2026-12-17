@@ -384,14 +384,29 @@ export default function TeaDetail() {
         <View>
           <SectionTitle>{isCold ? 'Postup – cold brew' : 'Postup prípravy'}</SectionTitle>
           <View style={{ gap: 12 }}>
-            {steps.map((step, i) => (
-              <View key={i} style={{ flexDirection: 'row', gap: 12 }}>
-                <View style={[s.stepNum, { borderColor: color }]}>
-                  <Text style={[s.stepNumText, { color }]}>{i + 1}</Text>
-                </View>
-                <Text style={[s.body, { flex: 1 }]}>{step}</Text>
-              </View>
-            ))}
+            {(() => {
+              // Riadok končiaci dvojbodkou je podnadpis (napr. iný spôsob prípravy); číslovanie za ním začne od 1.
+              let n = 0;
+              return steps.map((step, i) => {
+                if (step.endsWith(':')) {
+                  n = 0;
+                  return (
+                    <Text key={i} style={[s.milkHeading, { marginTop: i > 0 ? 8 : 0 }]}>
+                      {step.slice(0, -1)}
+                    </Text>
+                  );
+                }
+                n += 1;
+                return (
+                  <View key={i} style={{ flexDirection: 'row', gap: 12 }}>
+                    <View style={[s.stepNum, { borderColor: color }]}>
+                      <Text style={[s.stepNumText, { color }]}>{n}</Text>
+                    </View>
+                    <Text style={[s.body, { flex: 1 }]}>{step}</Text>
+                  </View>
+                );
+              });
+            })()}
           </View>
           <View style={{ marginTop: 12 }}>
             {isCold ? (
